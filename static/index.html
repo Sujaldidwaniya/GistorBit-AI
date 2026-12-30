@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gistorbit</title>
+<link rel="icon" href="/static/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=DM+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><img src="/static/logo.svg" alt=""><strong>Gistorbit</strong><nav><a href="#about">About</a><a href="#features">Features</a><a href="#how">How it works</a><a href="#tech">Tech</a><a href="#faq">FAQ</a><a class="btn" href="#start">Try it</a></nav></header>
+<main>
+  <div>
+    <section class="hero" id="start">
+      <div>
+        <h1>Long videos, short answers.</h1>
+        <p>Add a meeting or a YouTube link and get the summary, tasks and decisions.</p>
+        <div class="controls">
+          <label class="btn">Upload video<input id="file" type="file" accept="audio/*,video/*" hidden></label>
+          <select id="lang" aria-label="Language"><option value="english">English</option><option value="hinglish">Hinglish</option></select>
+          <input id="url" placeholder="Paste a YouTube link">
+          <button id="go" class="btn alt">Analyse link</button>
+        </div>
+      </div>
+      <img class="photo" src="https://unsplash.com/photos/s8KDEUHJErQ/download?force=true&w=900" alt="Video meeting on a laptop" onerror="this.hidden=true">
+    </section>
+
+    <section id="live" hidden>
+      <p id="status" role="status"></p>
+      <progress id="bar" max="7" value="0"></progress>
+      <p id="quote"></p>
+    </section>
+    <div id="results"></div>
+    <p id="export" hidden><a id="txt" class="btn">Download TXT</a> <a id="pdf" class="btn alt">Download PDF</a></p>
+
+    <section id="about" class="band">
+      <div>
+        <h2>About the project</h2>
+        <p>Gistorbit is an AI video assistant built in Python. It turns a recording or a YouTube link into notes you can act on, so you don’t have to watch the whole thing again.</p>
+      </div>
+      <img class="photo" src="/static/Gistorbit.png" alt="Four people working in a meeting room" onerror="this.hidden=true">
+    </section>
+
+    <section id="features">
+      <h2>What you get</h2>
+      <div class="grid">
+        <p><b>Transcript</b>The full speech as text.</p>
+        <p><b>Summary and title</b>The meeting in a few points.</p>
+        <p><b>Action items</b>Tasks, owners and deadlines when they’re mentioned.</p>
+        <p><b>Key decisions</b>What was agreed.</p>
+        <p><b>Open questions</b>What still needs follow-up.</p>
+        <p><b>Downloads</b>Save your notes as TXT or PDF.</p>
+      </div>
+    </section>
+
+    <section id="how">
+      <img class="photo" src="https://unsplash.com/photos/xyRq7HTrH_4/download?force=true&w=900" alt="Team around a laptop" onerror="this.hidden=true">
+      <div>
+        <h2>What happens to your video</h2>
+        <ol>
+          <li><b>Listen.</b> The audio is taken out and cleaned.</li>
+          <li><b>Write.</b> Speech becomes text, with Hindi turned into English.</li>
+          <li><b>Condense.</b> You get a title and a short summary.</li>
+          <li><b>Pick out.</b> Tasks, decisions and open questions are listed.</li>
+          <li><b>Keep.</b> Save everything as TXT or PDF.</li>
+        </ol>
+      </div>
+    </section>
+    <section id="tech">
+      <h2>Built with</h2>
+      <div class="grid">
+        <p><b>FastAPI</b>Serves this page and runs each task.</p>
+        <p><b>yt-dlp and FFmpeg</b>Fetch and prepare audio.</p>
+        <p><b>Whisper and Sarvam</b>Turn English and Hinglish speech into text.</p>
+        <p><b>LangChain and Groq</b>Write the summary and pick out details.</p>
+        <p><b>ChromaDB and HuggingFace</b>Search the transcript.</p>
+      </div>
+    </section>
+    <section id="faq">
+      <h2>Common questions</h2>
+      <details><summary>Which files work?</summary>MP3, MP4, WAV, M4A, WebM, MKV, MOV and OGG.</details>
+      <details><summary>How long does it take?</summary>It depends on the video length and your computer. Start with a short one.</details>
+      <details><summary>Where does my data go?</summary>Files are saved on the computer running this app. Text goes to Groq, and Hinglish audio goes to Sarvam.</details>
+    </section>
+    <footer>Gistorbit · <a href="#start">Back to top</a></footer>
+  </div>
+  <aside id="chat" hidden>
+    <h2>Ask any question about this video</h2>
+    <div id="log" aria-live="polite"></div>
+    <form id="ask"><input id="q" placeholder="Type your question"><button class="btn">Ask</button></form>
+  </aside>
+</main>
+<script src="/static/app.js"></script>
+</body>
+</html>
